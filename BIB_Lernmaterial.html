@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BIB – Bilanzierung &amp; Konzernrechnungslegung SS26</title>
+<style>
+:root {
+  --rot: #c0392b;
+  --dunkelrot: #922b21;
+  --blau: #2471a3;
+  --gruen: #1e8449;
+  --gelb: #d4ac0d;
+  --dunkel: #1c2833;
+  --grau: #717d7e;
+  --hellgrau: #f2f3f4;
+  --radius: 10px;
+  --schatten: 0 2px 10px rgba(0,0,0,0.08);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #eaecee; color: var(--dunkel); line-height: 1.7; }
+
+/* HEADER */
+header { background: linear-gradient(135deg, var(--rot), var(--dunkelrot)); color: white; padding: 1.2rem 1.5rem 1rem; position: sticky; top: 0; z-index: 200; box-shadow: 0 3px 12px rgba(0,0,0,0.25); }
+header h1 { font-size: 1.15rem; font-weight: 800; }
+header p  { font-size: 0.8rem; opacity: 0.85; margin-top: 0.1rem; }
+
+/* NAV */
+nav.top-nav { background: white; border-bottom: 3px solid var(--rot); padding: 0.6rem 1rem; display: flex; gap: 0.5rem; overflow-x: auto; position: sticky; top: 68px; z-index: 150; scrollbar-width: none; }
+nav.top-nav::-webkit-scrollbar { display: none; }
+nav.top-nav a { flex-shrink: 0; text-decoration: none; color: var(--rot); font-weight: 700; font-size: 0.82rem; padding: 0.35rem 0.9rem; border-radius: 20px; border: 2px solid var(--rot); transition: all 0.2s; }
+nav.top-nav a:hover { background: var(--rot); color: white; }
+
+/* CONTAINER */
+.container { max-width: 860px; margin: 0 auto; padding: 1.2rem 1rem 3rem; }
+
+/* KAPITEL HEADER */
+.kap-header { background: linear-gradient(135deg, var(--rot), #e74c3c); color: white; padding: 1.4rem 1.5rem; border-radius: var(--radius); margin: 2rem 0 1.2rem; }
+.kap-header h2 { font-size: 1.3rem; margin-bottom: 0.25rem; }
+.kap-header .sub { font-size: 0.82rem; opacity: 0.9; margin-top: 0.3rem; }
+.kap-header ul { margin-top: 0.6rem; padding-left: 1.2rem; font-size: 0.85rem; }
+.kap-header ul li { margin-bottom: 0.1rem; }
+
+/* THEMA CARD */
+.thema { background: white; border-radius: var(--radius); box-shadow: var(--schatten); margin-bottom: 1.5rem; overflow: hidden; border-left: 5px solid var(--rot); }
+.thema-title { background: #f8f9fa; padding: 0.8rem 1.2rem; font-weight: 800; font-size: 0.95rem; border-bottom: 1px solid #e9ecef; display: flex; align-items: center; gap: 0.5rem; }
+.thema-title .num { background: var(--rot); color: white; width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 900; flex-shrink: 0; }
+.thema-body { padding: 1.2rem; }
+
+/* THEORIE */
+.theorie { background: #ebf5fb; border-left: 4px solid var(--blau); padding: 0.9rem 1rem; border-radius: 0 var(--radius) var(--radius) 0; margin-bottom: 1rem; }
+.theorie h4 { color: var(--blau); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.5rem; font-weight: 800; }
+
+/* MERKHILFE */
+.merkhilfe { background: #fef9e7; border-left: 4px solid var(--gelb); padding: 0.7rem 1rem; border-radius: 0 var(--radius) var(--radius) 0; margin-bottom: 1rem; font-size: 0.9rem; }
+.merkhilfe b { color: #b7950b; }
+
+/* AUFGABE */
+.aufgabe { background: #fff5f5; border: 2px solid var(--rot); border-radius: var(--radius); padding: 0.9rem 1rem; margin-bottom: 0.8rem; }
+.aufgabe-label { font-size: 0.75rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.08em; color: var(--rot); margin-bottom: 0.4rem; }
+
+/* DETAILS / LÖSUNG */
+details { background: #eafaf1; border: 2px solid var(--gruen); border-radius: var(--radius); margin-top: 0.6rem; overflow: hidden; }
+summary { padding: 0.65rem 1rem; cursor: pointer; font-weight: 700; color: var(--gruen); font-size: 0.88rem; user-select: none; list-style: none; display: flex; align-items: center; gap: 0.4rem; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: '▶'; font-size: 0.7rem; transition: transform 0.2s; }
+details[open] summary::before { transform: rotate(90deg); }
+.loesung-body { padding: 0.8rem 1rem 1rem; border-top: 1px solid #a9dfbf; }
+
+/* TABELLE */
+table { width: 100%; border-collapse: collapse; margin: 0.6rem 0; font-size: 0.88rem; }
+th { background: #2c3e50; color: white; padding: 0.55rem 0.8rem; text-align: left; }
+td { padding: 0.45rem 0.8rem; border-bottom: 1px solid #ecf0f1; vertical-align: top; }
+tr:nth-child(even) td { background: #f8f9fa; }
+
+/* FORMEL */
+.formel { background: #1c2833; color: #abebc6; font-family: 'Courier New', monospace; padding: 0.7rem 1rem; border-radius: var(--radius); font-size: 0.88rem; margin: 0.5rem 0; line-height: 1.7; }
+.formel .k { color: #85c1e9; }
+
+/* RECHENWEG */
+.rw { font-family: 'Courier New', monospace; background: #f2f3f4; padding: 0.8rem 1rem; border-radius: var(--radius); font-size: 0.88rem; line-height: 2; }
+.rw hr { border: none; border-top: 2px solid #2c3e50; margin: 0.3rem 0; }
+.rw .erg { font-weight: 900; color: var(--rot); }
+
+/* VERGLEICH */
+.vgl { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin: 0.6rem 0; }
+@media (max-width: 560px) { .vgl { grid-template-columns: 1fr; } }
+.vgl-box { background: #f8f9fa; border-radius: var(--radius); padding: 0.8rem; border: 1px solid #dee2e6; }
+.vgl-box h5 { color: var(--rot); margin-bottom: 0.4rem; font-size: 0.88rem; }
+
+/* SCHEMA */
+.schema { background: #f8f9fa; border: 1px solid #d5d8dc; border-radius: var(--radius); padding: 1rem; font-size: 0.85rem; margin: 0.6rem 0; line-height: 2; }
+.schema .box { display: inline-block; background: white; border: 2px solid var(--rot); border-radius: 6px; padding: 0.2rem 0.7rem; font-weight: 700; margin: 0.2rem; }
+.schema .pfeil { color: var(--rot); font-weight: 900; }
+
+/* HILFS-KLASSEN */
+.hl { background: #fef9c3; padding: 0.05rem 0.25rem; border-radius: 3px; font-weight: 700; }
+ul { padding-left: 1.4rem; } li { margin-bottom: 0.25rem; }
+ol { padding-left: 1.4rem; } ol li { margin-bottom: 0.25rem; }
+
+/* FORTSCHRITT */
+#pb-bar { background: white; border-radius: var(--radius); padding: 0.6rem 1rem; margin-bottom: 1rem; box-shadow: var(--schatten); font-size: 0.82rem; color: var(--grau); }
+.pb-track { height: 7px; background: #eaecee; border-radius: 4px; margin-top: 0.3rem; overflow: hidden; }
+.pb-fill   { height: 100%; background: var(--rot); width: 0%; border-radius: 4px; transition: width 0.4s; }
+
+@media print { header, nav.top-nav, #pb-bar { position: static !important; } nav.top-nav { display: none; } .thema { page-break-inside: avoid; } }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>📚 BIB – Bilanzierung &amp; Konzernrechnungslegung</h1>
+  <p>Insurance &amp; Banking B.Sc. · 2. Semester · SoSe 2026 · Hochschule RheinMain</p>
+</header>
+
+<nav class="top-nav">
+  <a href="#kap1">1 · Jahresabschluss</a>
+  <a href="#kap2">2 · Prüfung</a>
+  <a href="#kap3">3 · Konzernrecht</a>
+  <a href="#kap4">4 · IFRS</a>
+</nav>
+
+<div class="container">
+
+<div id="pb-bar">
+  📊 Fortschritt: <span id="pb-text">0 von 30 Lösungen geöffnet</span>
+  <div class="pb-track"><div class="pb-fill" id="pb-fill"></div></div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     KAPITEL 1 – HANDELSRECHTLICHER JAHRESABSCHLUSS
+     ══════════════════════════════════════════ -->
+<section id="kap1">
+<div class="kap-header">
+  <h2>Kapitel 1 · Handelsrechtlicher Jahresabschluss</h2>
+  <div class="sub">§§ 238–289a HGB</div>
+  <ul>
+    <li>Funktionen und gesetzliche Grundlagen kennen</li>
+    <li>Bestandteile nach Rechtsform unterscheiden</li>
+    <li>Bilanzierungsgrundsätze und Bewertungsprinzipien anwenden</li>
+    <li>Bilanzgliederung §266 und GuV-Verfahren §275 beherrschen</li>
+  </ul>
+</div>
+
+<!-- 1.1 -->
+<div class="thema">
+  <div class="thema-title"><span class="num">1</span> Funktionen der Rechnungslegung</div>
+  <div class="thema-body">
+    <div class="theorie">
+      <h4>Theorie</h4>
+      <p>Das Rechnungswesen hat <strong>5 Hauptfunktionen</strong>. Das <em>externe</em> Rechnungswesen folgt gesetzlichen Vorgaben (HGB), das <em>interne</em> (Kostenrechnung) hat grundsätzlich keine.</p>
+      <table>
+        <tr><th>Funktion</th><th>Erklärung</th></tr>
+        <tr><td><strong>Dokumentation</strong></td><td>Nachweis aller Geschäftsvorfälle in der Buchführung</td></tr>
+        <tr><td><strong>Information</strong></td><td>Intern &amp; extern – Grundlage für Planung, Kontrolle, Bilanzanalyse</td></tr>
+        <tr><td><strong>Rechenschaft</strong></td><td>Gegenüber Eigentümern, Gläubigern, Finanzbehörden</td></tr>
+        <tr><td><strong>Sicherung</strong></td><td>Nachweis der Rückzahlungsfähigkeit gegenüber Gläubigern</td></tr>
+        <tr><td><strong>Ermittlung</strong></td><td>Erfolg- &amp; Vermögensermittlung → Grundlage für Ausschüttung &amp; Besteuerung</td></tr>
+      </table>
+    </div>
+    <div class="merkhilfe"><b>Eselsbrücke „DIRSE":</b> Dokumentation · Information · Rechenschaft · Sicherung · Ermittlung</div>
+    <div class="aufgabe">
+      <div class="aufgabe-label">✏️ Aufgabe 1.1 – Zuordnung</div>
+      <p>Die Bank XY prüft, ob sie einem Unternehmen einen Kredit gewähren kann, und liest dazu den Jahresabschluss. Welche Funktion wird hier primär erfüllt?<br><br>
+      <em>a) Dokumentationsfunktion &nbsp; b) Sicherungsfunktion &nbsp; c) Ermittlungsfunktion</em></p>
+    </div>
+    <details>
+      <summary>Lösung anzeigen</summary>
+      <div class="loesung-body">
+        <p><strong>Antwort: b) Sicherungsfunktion</strong></p>
+        <p>Die Sicherungsfunktion beweist die <em>Rückzahlungsfähigkeit von Fremdkapital gegenüber Gläubigern</em> – genau das prüft die Bank vor der Kreditvergabe.</p>
+      </div>
+    </details>
+  </div>
+</div>
+
+<!-- 1.2 -->
+<div class="thema">
+  <div class="thema-title"><span class="num">2</span> Gesetzliche Grundlagen – HGB-Paragraphen im Überblick</div>
+  <div class="thema-body">
+    <div class="theorie">
+      <h4>Theorie</h4>
+      <table>
+        <tr><th>Pflicht</th><th>Paragraphen HGB</th></tr>
+        <tr><td>Buchführungspflicht</td><td>§§ 238–239</td></tr>
+        <tr><td>Inventarpflicht</td><td>§§ 240–241</td></tr>
+        <tr><td>Jahresabschlusspflicht</td><td>§§ 242–289a</td></tr>
+        <tr><td>Konzernabschlusspflicht</td><td>§§ 290–315d</td></tr>
+        <tr><td>Prüfungspflicht</td><td>§§ 316–324</td></tr>
+        <tr><td>Offenlegungspflicht</td><td>§§ 325–329</td></tr>
+      </table>
+    </div>
+    <div class="aufgabe">
+      <div class="aufgabe-label">✏️ Aufgabe 1.2 – Multiple Choice</div>
+      <p>Welcher Paragraph des HGB regelt die <strong>Offenlegungspflicht</strong>?<br><br>
+      <em>a) §§ 238–239 &nbsp; b) §§ 316–324 &nbsp; c) §§ 325–329 &nbsp; d) §§ 290–315d</em></p>
+    </div>
+    <details>
+      <summary>Lösung anzeigen</summary>
+      <div class="loesung-body">
+        <p><strong>Antwort: c) §§ 325–329 HGB</strong></p>
+        <p>Die Offenlegungspflicht verpflichtet Kapitalgesellschaften, ihren Jahresabschluss im Bundesanzeiger zu veröffentlichen.</p>
+      </div>
+    </details>
+  </div>
+</div>
+
+<!-- 1.3 -->
+<div class="thema">
+  <div class="thema-title"><span class="num">3</span> Bestandteile des Jahresabschlusses (§ 264 Abs. 1 HGB)</div>
+  <div class="thema-body">
+    <div class="theorie">
+      <h4>Theorie – Stufenmodell</h4>
+      <div class="schema">
+        <div><span class="box">Alle Kaufleute</span> <span class="pfeil">→</span> Bilanz + GuV</div>
+        <div><span class="pfeil">↓ zusätzlich</span></div>
+        <div><span class="box">Kapitalgesellschaften &amp; gleichgest. PHG (§264a)</span> <span class="pfeil">→</span> + Anhang (+ Lagebericht ab mittelgroß)</div>
+        <div><span class="pfeil">↓ zusätzlich</span></div>
+        <div><span class="box">Kapitalmarktorientierte Unternehmen (§264d)</span> <span class="pfeil">→</span> + Kapitalflussrechnung + Eigenkapitalspiegel</div>
+      </div>
+      <p style="font-size:0.85rem;margin-top:0.4rem;">⚠️ <strong>Ausnahme §242 Abs. 4:</strong> Einzelkaufleute mit Umsatz &lt;800 T€ und JÜ &lt;80 T€ sind befreit.</p>
+    </div>
+    <div class="aufgabe">
+      <div class="aufgabe-label">✏️ Aufgabe 1.3</div>
+      <p>Eine mittelgroße GmbH (nicht kapitalmarktorientiert) muss welche Teile des Jahresabschlusses aufstellen?</p>
+    </div>
+    <details>
+      <summary>Lösung anzeigen</summary>
+      <div class="loesung-body">
+        <p><strong>Pflicht:</strong> Bilanz · GuV · Anhang · Lagebericht (ab mittelgroß, §267 HGB)</p>
+        <p><strong>Keine Pflicht:</strong> Kapitalflussrechnung, Eigenkapitalspiegel, Segmentberichterstattung</p>
+      </div>
+    </details>
+  </div>
+</div>
+
+<!-- 1.4 -->
+<div class="thema">
+  <div class="thema-title"><span class="num">4</span> Bilanzierungsgrundsätze – Vollständigkeit, Saldierungsverbot, Stetigkeit</div>
+  <div class="thema-body">
+    <div class="theorie">
+      <h4>Theorie</h4>
+      <table>
+        <tr><th>Grundsatz</th><th>§ HGB</th><th>Inhalt</th></tr>
+        <tr><td><strong>Vollständigkeitsgebot</strong></td><td>§246 Abs. 1</td><td>Alle Vermögensgegenstände + Schulden müssen erfasst werden</td></tr>
+        <tr><td><strong>Saldierungsverbot</strong></td><td>§246 Abs. 2</td><td>Aktiva ≠ Passiva verrechnen; Aufwand ≠ Ertrag verrechnen</td></tr>
+        <tr><td><strong>Bilanzierungsstetigkeit</strong></td><td>§246 Abs. 3</td><td>Einmal gewählte Methoden beibehalten</td></tr>
+      </table>
+      <p style="margin-top:0.5rem;font-size:0.85rem;"><strong>Ausnahme Saldierungsverbot:</strong> Wahlrecht bei zulässiger Aufrechnung (§387 BGB) | Pflicht bei Altersversorgungsvermögen (§246 Abs. 2 S. 2).</p>
+      <p style="font-size:0.85rem;margin-top:0.3rem;"><strong>Bilanzierungsverbote:</strong> Selbst geschaffene Marken, Drucktitel, Kundenlisten (§248 Abs. 2 S. 2) – NICHT aktivierbar.</p>
+    </div>
+    <div class="aufgabe">
+      <div class="aufgabe-label">✏️ Aufgabe 1.4 – Richtig oder Falsch?</div>
+      <p>Unternehmen A hat eine Forderung (500 €) und eine Verbindlichkeit (200 €) gegenüber demselben Kunden B. Es weist nur die Netto-Forderung von 300 € aus. <strong>Ist das zulässig?</strong></p>
+    </div>
+    <details>
+      <summary>Lösung anzeigen</summary>
+      <div class="loesung-body">
+        <p><strong>Grundsätzlich NEIN</strong> – das Saldierungsverbot (§246 Abs. 2 HGB) verbietet die Verrechnung.</p>
+        <p><strong>Ausnahme:</strong> Wenn eine zulässige Aufrechnung gem. §387 BGB vorliegt (Gegenseitigkeit, Fälligkeit, Gleichartigkeit) → dann Wahlrecht zur Saldierung. Ohne geprüfte Voraussetzungen ist die Verrechnung unzulässig.</p>
+      </div>
+    </details>
+  </div>
+</div>
+
+<!-- 1.5 -->
+<div class="thema">
+  <div class="thema-title"><span class="num">5</span> Vorsichtsprinzip &amp; Imparitätsprinzip (§252 Abs. 1 Nr. 4)</div>
+  <div class="thema-body">
+    <div class="theorie">
+      <h4>Theorie</h4>
+      <p>Übergeordnetes Ziel der HGB-Rechnungslegung: <strong>Gläubigerschutz</strong>. Kernprinzip: <strong>Vorsichtsprinzip</strong>.</p>
+      <div class="schema" style="text-align:left;line-height:1.9;">
+        <strong>Imparitätsprinzip (Ungleichheit):</strong><br>
+        • Erträge: möglichst <span class="hl">spät</span> → Realisationsprinzip (erst bei Verkauf)<br>
+        • Aufwendungen: möglichst <span class="hl">früh</span> → Verlustantizipation (Erkennbarkeit genügt)<br>
+        → Aktivseite: <strong>Niederstwertprinzip</strong> (Abwertung bei gefallenen Werten)<br>
+        → Passivseite: <strong>Drohverlustrückstellung</strong> (§249 Abs. 1 HGB)
+      </div>
+    </div>
+    <div class="merkhilfe"><b>Merke:</b> Gewinne erst bei Realisierung buchen – Verluste schon bei Erkennbarkeit!</div>
+    <div class="aufgabe">
+      <div class="aufgabe-label">✏️ Aufgabe 1.5</div>
+      <p>Ein laufender Auftrag wird voraussichtlich einen Verlust von 40.000 € verursachen (Fertigungskosten &gt; Festpreis). Der Auftrag ist zum Bilanzstichtag noch nicht fertig. Was muss das Unternehmen tun?</p>
+    </div>
+    <details>
+      <summary>Lösung anzeigen</summary>
+      <div class="loesung-body">
+        <p><strong>→ Drohverlustrückstellung 40.000 € bilden</strong> (§249 Abs. 1 HGB)</p>
+        <p>Das Verlustantizipationsprinzip fordert, erkennbare Verluste sofort zu erfassen – nicht erst bei Fertigstellung. Der Verlust ist erkennbar, da Kosten den Erlös übersteigen.</p>
+        <p><em>Steuerrecht: Drohverlustrückstellungen sind gem. §5 Abs. 4a EStG verboten → Differenz erzeugt aktive latente Steuern.</em></p>
+      </div>
+    </details>
+  </div>
+</div>
+
+<!-- 1.6 -->
+<div class="thema">
+  <div class="thema-title"><span class="num">6</span> Bilanzgliederung §266 HGB – Aktiva &amp; Passiva</div>
+  <div class="thema-body">
+    <div class="theorie">
+      <h4>Theorie – Kontenform</h4>
+      <div class="vgl">
+        <div class="vgl-box">
+          <h5>AKTIVA (nach Liquidierbarkeit ↑)</h5>
+          <ul>
+            <li>A. <strong>Anlagevermögen</strong><ul><li>I. Immaterielle Vggst.</li><li>II. Sachanlagen</li><li>III. Finanzanlagen</li></ul></li>
+            <li>B. <strong>Umlaufvermögen</strong><ul><li>I. Vorräte</li><li>II. Forderungen</li><li>III. Wertpapiere</li><li>IV. Kasse, Bank</li></ul></li>
+            <li>C. Rechnungsabgrenzungsposten</li>
+            <li>D. Aktive latente Steuern</li>
+          </ul>
+        </div>
+        <div class="vgl-box">
+          <h5>PASSIVA (nach Kapitalherkunft)</h5>
+          <ul>
+            <li>A. <strong>Eigenkapital</strong><ul><li>I. Gezeichnetes Kapital</li><li>II. Kapitalrücklage</li><li>III. Gewinnrücklage</li><li>IV. Gewinn-/Verlustvortrag</li><li>V. Jahresüberschuss/-fehlbetrag</li></ul></li>
+            <li>B. <strong>Rückstellungen</strong></li>
+            <li>C. <strong>Verbindlichkeiten</strong></li>
+            <li>D. Rechnungsabgrenzungsposten</li>
+            <li>E. Passive latente Steuern</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="aufgabe">
+      <div class="aufgabe-label">✏️ Aufgabe 1.6 – Zuordnung</div>
+      <p>Ordne folgende Posten der richtigen Bilanzseite und Kategorie zu:</p>
+      <ol>
+        <li>Fabrikgebäude (Betriebsgebäude)</li>
+        <li>Rückstellung für Gewährleistungen</li>
+        <li>Bankguthaben</li>
+        <li>Gezeichnetes Kapital</li>
+        <li>Forderungen aus L&amp;L</li>
+        <li>Darlehensschulden (langfristig)</li>
+      </ol>
+    </div>
+    <details>
+      <summary>Lösung anzeigen</summary>
+      <div class="loesung-body">
+        <table>
+          <tr><th>Posten</th><th>Seite</th><th>Kategorie</th></tr>
+          <tr><td>Fabrikgebäude</td><td>Aktiva</td><td>A.II. Sachanlagen</td></tr>
+          <tr><td>Rückstellung Gewährleistung</td><td>Passiva</td><td>B. Rückstellungen</td></tr>
+          <tr><td>Bankguthaben</td><td>Aktiva</td><td>B.IV. Umlaufvermögen</td></tr>
+          <tr><td>Gezeichnetes Kapital</td><td>Passiva</td><td>A.I. Eigenkapital</td></tr>
+          <tr><td>Forderungen L&amp;L</td><td>Aktiva</td><td>B.II. Umlaufvermögen</td></tr>
+          <tr><td>Darlehensschulden</td><td>Passiva</td><td>C. Verbindlichkeiten</td></tr>
+        </table>
+      </div>
+    </details>
+  </div>
+</div>
+
+<!-- 1.7 -->
+<div class="thema">
+  <div class="thema-title"><span class="num">7</span> GuV §275 – GKV vs. UKV + Zahlenbeispiel</div>
+  <div class="thema-body">
+    <div class="theorie">
+      <h4>Theorie</h4>
+      <table>
+        <tr><th></th><th>GKV (§275 Abs. 2)</th><th>UKV (§275 Abs. 3)</th></tr>
+        <tr><td>Gliederung</td><td>Nach <strong>Kostenarten</strong></td><td>Nach <strong>Funktionen</strong> (Produktion, Vertrieb, Verwaltung)</td></tr>
+        <tr><td>Lagerveränderung</td><td>Explizit in Pos. 2 ausgewiesen</td><td>In den Herstellungskosten enthalten</td></tr>
+        <tr><td>Eigenleistungen</td><td>Aktivierte Eigenleistung separat</td><td>Nicht sichtbar</td></tr>
+        <tr><td>Ergebnis</td><td colspan="2" style="text-align:center;">Identisch – beide Verfahren liefern dasselbe Ergebnis!</td></tr>
+      </table>
+    </div>
+    <div class="aufgabe">
+      <div class="aufgabe-label">✏️ Aufgabe 1.7 – Zahlenbeispiel aus der Vorlesung</div>
+      <p>Produktion: <strong>100 Einheiten</strong>. Materialkosten €30/Stk, Personalkosten €50/Stk.<br>
+      Verkauf: <strong>80 Stk</strong> à €150 | Lager: <strong>18 Stk</strong> | Eigenleistung (im Betrieb eingesetzt): <strong>2 Stk</strong><br><br>
+      Berechne das Ergebnis nach <strong>GKV und UKV</strong>.</p>
+    </div>
+    <details>
+      <summary>Lösung anzeigen</summary>
+      <div class="loesung-body">
+        <p>HK/Stk = €30 + €50 = <strong>€80</strong></p>
+        <div class="vgl">
+          <div class="vgl-box">
+            <h5>GKV</h5>
+            <div class="rw">
++ Umsatzerlöse:   80 × 150 = 12.000
++ Bestandserhöhg: 18 × 80  =  1.440
++ Eigenleistung:   2 × 80  =    160
+− Materialaufw.: 100 × 30  = −3.000
+− Personalaufw.: 100 × 50  = −5.000
+<hr><span class="erg">= Ergebnis: 5.600 €</span>
+            </div>
+          </div>
+          <div class="vgl-box">
+            <h5>UKV</h5>
+            <div class="rw">
++ Umsatzerlöse: 80 × 150  = 12.000
+− HK d. Umsatz: 80 × 80   = −6.400
+<hr>Bruttoergebnis:          =  5.600
+(keine weit. Kosten i. Bsp.)
+<hr><span class="erg">= Ergebnis: 5.600 €</span>
+            </div>
+          </div>
+        </div>
+        <p>✅ Beide Verfahren → identisches Ergebnis!</p>
+      </div>
+    </details>
+  </div>
+</div>
+
+<!-- 1.8 -->
+<div class="thema">
+  <div class="thema-title"><span class="num">8</span> GmbH &amp; Co. KG – Sonderfall §264a HGB</div>
+  <div class="thema-body">
+    <div class="theorie">
+      <h4>Theorie</h4>
+      <p>Die GmbH &amp; Co. KG ist eine <strong>Personenhandelsgesellschaft (KG)</strong>. Da der einzige vollhaftende Gesellschafter (Komplementär) eine haftungsbeschränkte GmbH ist, haftet die Gesellschaft insgesamt nur beschränkt.</p>
+      <p style="margin-top:0.4rem;">→ Deshalb Gleichstellung mit Kapitalgesellschaften gem. <span class="hl">§ 264a HGB</span></p>
+    </div>
+    <div class="merkhilfe"><b>Faustformel:</b> „GmbH &amp; Co. KG" → Rechtsform = Personengesellschaft (KG), aber Rechnungslegung wie Kapitalgesellschaft.</div>
+    <div class="aufgabe">
+      <div class="aufgabe-label">✏️ Aufgabe 1.8</div>
+      <p>Xaver und Yasmin sind Kommanditisten der XY-GmbH &amp; Co. KG. Die XY-GmbH ist Komplementär. Wie haften die einzelnen Gesellschafter?</p>
+    </div>
+    <details>
+      <summary>Lösung anzeigen</summary>
+      <div class="loesung-body">
+        <ul>
+          <li><strong>XY-GmbH (Komplementär):</strong> unbeschränkt mit dem GmbH-Vermögen (juristische Person → faktisch begrenzt)</li>
+          <li><strong>Xaver &amp; Yasmin (Kommanditisten):</strong> nur mit der eingebrachten Einlage</li>
+          <li><strong>Gesamthaftung der KG:</strong> faktisch beschränkt, da der einzige Vollhafter selbst haftungsbeschränkt ist → Gleichstellung mit Kapitalgesellschaft (§264a HGB)</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</div>
+
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     KAPITEL 2 – PRÜFUNG DES JAHRESABSCHLUSSES
+     ══════════════════════════════════════════ -->
+<section id="kap2">
+<div class="kap-header">
+  <h2>Kapitel 2 · Prüfung des Jahresabschlusses</h2>
+  <div class="sub">§§ 316–324 HGB · EU-Verordnung 537/2014</div>
+  <ul>
+    <li>Prüfungspflicht nach Rechtsform und Größe bestimmen</li>
+    <li>Unabhängigkeitsgrundsatz und Ausschlussgründe kennen</li>
+    <li>Prüfungsrisiko berechnen und interpretieren</li>
+    <li>Prüfungsbericht vs. Bestätigungsvermerk unterscheiden</li>
+  </ul>
+</div>
+
+<!-- 2.1 -->
+<div class="thema">
+  <div class="thema-title"><span class="num">1</span> Prüfungspflicht §316 HGB – Wer muss prüfen lassen?</div>
+  <div class="thema-body">
+    <div class="theorie">
+      <h4>Theorie</h4>
+      <p>Prüfungspflicht gilt für <strong>mittelgroße und große Kapitalgesellschaften</strong> sowie gleichgestellte PHG (§264a). Kleine Kapitalgesellschaften sind befreit.</p>
+      <table>
+        <tr><th>Größenklasse §267</th><th>Bilanzsumme</th><th>Umsatz</th><th>Mitarbeiter</th><th>Prüfungspflicht?</th></tr>
+        <tr><td>Klein</td><td>≤ 6 Mio. €</td><td>≤ 12 Mio. €</td><td>≤ 50</td><td>❌ Nein</td></tr>
+        <tr><td>Mittelgroß</td><td>≤ 20 Mio. €</td><td>≤ 40 Mio. €</td><td>≤ 250</td><td>✅ Ja</td></tr>
+        <tr><td>Groß</td><td>&gt; 20 Mio. €</td><td>&gt; 40 Mio. €</td><td>&gt; 250</td><td>✅ Ja</td></tr>
+      </table>
+      <p style="font-size:0.85rem;margin-top:0.4rem;">Einstufung: mind. 2 von 3 Kriterien müssen an zwei aufeinanderfolgenden Stichtagen über- oder unterschritten werden.</p>
+    </div>
+    <div class="aufgabe">
+      <div class="aufgabe-label">✏️ Aufgabe 2.1</div>
+      <p>Eine GmbH hat: Bilanzsumme 2 Mio. €, Umsatz 3 Mio. €, 12 Mitarbeiter. Muss sie prüfen lassen?</p>
+    </div>
+    <details>
+      <summary>Lösung anzeigen</summary>
+      <div class="loesung-body">
+        <p><strong>Nein</strong> – die GmbH ist klein (alle drei Grenzen unterschritten) → keine Prüfungspflicht gem. §316 HGB.</p>
+      </div>
+    </details>
+  </div>
+</div>
+
+<!-- 2.2 -->
+<div class="thema">
+  <div class="thema-title"><span class="num">2</span> Unabhängigkeit &amp; Ausschlussgründe §319 HGB</div>
+  <div class="thema-body">
+    <div class="theorie">
+      <h4>Theorie</h4>
+      <p>Nur <strong>Wirtschaftsprüfer (WP)</strong> oder Wirtschaftsprüfungsgesellschaften dürfen prüfen (§319 Abs. 1).</p>
+      <p style="margin-top:0.5rem;"><strong>Ausschlussgründe §319 Abs. 3 HGB:</strong></p>
+      <ul style="font-size:0.88rem;">
+        <li>Anteile an der zu prüfenden Gesellschaft (Nr. 1)</li>
+        <li>Gesetzlicher Vertreter, AR-Mitglied oder Arbeitnehmer der Gesellschaft (Nr. 2)</li>
+        <li>Mitwirkung an Buchführung, JA oder interner Revision (Nr. 3)</li>
+        <li>Einnahmen &gt; <strong>30%</strong> über 5 Jahre aus diesem Mandanten (Nr. 5)</li>
+      </ul>
+      <p style="margin-top:0.5rem;font-size:0.85rem;"><strong>Unternehmen von öffentlichem Interesse (PIE)</strong> – EU-VO 537/2014: strengere Regeln, Grenze auf <strong>15%</strong> gesenkt, externe Rotation alle 10 Jahre.</p>
+    </div>
+    <div class="aufgabe">
+      <div class="aufgabe-label">✏️ Aufgabe 2.2 – Befangenheit beurteilen</div>
+      <p>WP Müller soll die AG-XY prüfen. Im letzten Jahr war er bei AG-XY als Buchhalter angestellt und hat den Jahresabschluss miterstellt. Darf er prüfen?</p>
+    </div>
+    <details>
+      <summary>Lösung anzeigen</summary>
+      <div class="loesung-body">
+        <p><strong>Nein – Müller ist ausgeschlossen.</strong></p>
+        <p>§319 Abs. 3 S. 1 Nr. 3 HGB: Wer an der Aufstellung des Jahresabschlusses mitgewirkt hat, darf ihn nicht prüfen (Selbstprüfungsverbot).</p>
+      </div>
+    </details>
+  </div>
+</div>
+
+<!-- 2.3 -->
+<div class="thema">
+  <div class="thema-title"><span class="num">3</span> Prüfungsrisiko – Risikomodell</div>
+  <div class="thema-body">
+    <div class="theorie">
+      <h4>Theorie</h4>
+      <div class="formel">Prüfungsrisiko = Fehlerrisiko × Entdeckungsrisiko
+<span class="k">
+Fehlerrisiko      = Inhärentes Risiko × Kontrollrisiko
+                    (liegt im Unternehmen – Prüfer hat keinen Einfluss)
+
+Entdeckungsrisiko = Wahrsch., dass der Prüfer Fehler NICHT entdeckt
+                    (durch Prüfungshandlungen steuerbar)</span></div>
+      <p style="margin-top:0.5rem;font-size:0.88rem;"><strong>Konsequenz:</strong> Hohes Fehlerrisiko → Entdeckungsrisiko muss niedrig sein → <em>umfangreichere Prüfung</em>. Niedriges Fehlerrisiko → Entdeckungsrisiko kann hoch sein → <em>weniger Prüfungshandlungen</em>.</p>
+    </div>
+    <div class="merkhilfe"><b>Merke:</b> Der Prüfer kann das Fehlerrisiko NICHT beeinflussen. Er steuert nur das Entdeckungsrisiko.</div>
+    <div class="aufgabe">
+      <div class="aufgabe-label">✏️ Aufgabe 2.3 – Berechnung</div>
+      <p>Inhärentes Risiko: 80%, Kontrollrisiko: 50%, akzeptables Prüfungsrisiko: max. 5%.<br>Wie hoch darf das Entdeckungsrisiko maximal sein?</p>
+    </div>
+    <details>
+      <summary>Lösung anzeigen</summary>
+      <div class="loesung-body">
+        <div class="rw">
+Fehlerrisiko = 0,80 × 0,50 = 0,40
+
+Prüfungsrisiko = Fehlerrisiko × Entdeckungsrisiko
+0,05 = 0,40 × Entdeckungsrisiko
+<hr>Entdeckungsrisiko = 0,05 / 0,40
+<span class="erg">= 0,125 = 12,5%</span>
+        </div>
+        <p>→ Der Prüfer muss Fehler mit 87,5% Wahrscheinlichkeit aufdecken. Das erfordert umfangreiche Prüfungshandlungen.</p>
+      </div>
+    </details>
+  </div>
+</div>
+
+<!-- 2.4 -->
+<div class="thema">
+  <div class="thema-title"><span class="num">4</span> Prüfungsbericht (§321) vs. Bestätigungsvermerk (§322)</div>
+  <div class="thema-body">
+    <div class="theorie">
+      <h4>Theorie</h4>
+      <table>
+        <tr><th></th><th>Prüfungsbericht §321</th><th>Bestätigungsvermerk §322</th></tr>
+        <tr><td>Adressat</td><td>Vertreter / Aufsichtsrat (intern)</td><td>Öffentlichkeit (extern)</td></tr>
+        <tr><td>Vertraulich?</td><td>Ja – nicht öffentlich</td><td>Nein – veröffentlicht</td></tr>
+        <tr><td>Inhalt</td><td>Detaillierte Feststellungen, Prüfungsauftrag</td><td>Kurze Beurteilung, Prüfungsurteil</td></tr>
+      </table>
+      <p style="margin-top:0.5rem;font-size:0.85rem;"><strong>Formen des Prüfungsurteils §322 Abs. 2:</strong><br>
+      ✅ Uneingeschränkter BV | ⚠️ Eingeschränkter BV | ❌ Versagung wegen Einwendungen | ❌ Versagung wegen Unmöglichkeit</p>
+    </div>
+    <div class="aufgabe">
+      <div class="aufgabe-label">✏️ Aufgabe 2.4</div>
+      <p>WP Schmidt findet, dass ein Bewertungswahlrecht bei Vorräten falsch angewendet wurde. Der Rest des Abschlusses ist ordnungsgemäß. Welches Prüfungsurteil erteilt er?</p>
+    </div>
+    <details>
+      <summary>Lösung anzeigen</summary>
+      <div class="loesung-body">
+        <p><strong>Eingeschränkter Bestätigungsvermerk</strong></p>
+        <p>Der Fehler betrifft nur einen abgrenzbaren Teilbereich (Vorratsbewertung), der Gesamtabschluss lässt aber eine positive Aussage zu. → Einschränkung, keine vollständige Versagung.</p>
+      </div>
+    </details>
+  </div>
+</div>
+
+<!-- 2.5 -->
+<div class="thema">
+  <div class="thema-title"><span class="num">5</span> Prüfungsgegenstand §317 &amp; risikorientierter Ansatz</div>
+  <div class="thema-body">
+    <div class="theorie">
+      <h4>Theorie</h4>
+      <p><strong>Prüfungsgegenstand §317 HGB:</strong></p>
+      <ul style="font-size:0.88rem;">
+        <li>Jahresabschluss (Bilanz, GuV, Anhang)</li>
+        <li>Lagebericht (Übereinstimmung mit JA)</li>
+        <li>Buchführung (ordnungsgemäß?)</li>
+        <li>Vermögens-, Finanz-, Ertragslage (VFE)</li>
+      </ul>
+      <p style="margin-top:0.5rem;"><strong>Risikoorientierter Prüfungsansatz:</strong> Prüfer setzt Prüfungshandlungen dort an, wo das Fehlerrisiko am höchsten ist → effiziente Ressourcennutzung.</p>
+    </div>
+    <div class="aufgabe">
+      <div class="aufgabe-label">✏️ Aufgabe 2.5 – Kurzfrage</div>
+      <p>Warum prüft der Abschlussprüfer nicht einfach alle Buchungen gleich intensiv, sondern schwerpunktmäßig bestimmte Bereiche?</p>
+    </div>
+    <details>
+      <summary>Lösung anzeigen</summary>
+      <div class="loesung-body">
+        <p>Risikorientierter Ansatz: Wo das Fehlerrisiko (= inhärentes Risiko × Kontrollrisiko) hoch ist, muss das Entdeckungsrisiko niedrig sein → intensive Prüfung. Bereiche mit geringem Fehlerrisiko können mit weniger Aufwand geprüft werden. So werden Prüfungskosten minimiert und Prüfungsqualität maximiert.</p>
+      </div>
+    </details>
+  </div>
+</div>
+
+<!-- 2.6 -->
+<div class="thema">
+  <div class="thema-title"><span class="num">6</span> Unternehmen von öffentlichem Interesse (PIE)</div>
+  <div class="thema-body">
+    <div class="theorie">
+      <h4>Theorie</h4>
+      <p>PIE (Public Interest Entity) = Unternehmen mit besonderer Bedeutung für die Öffentlichkeit.</p>
+      <table>
+        <tr><th>Kategorie</th><th>Beispiel</th></tr>
+        <tr><td>Kapitalmarktorientiert (§264d HGB)</td><td>DAX-Konzern, börsennotierte AG</td></tr>
+        <tr><td>Kreditinstitute</td><td>Deutsche Bank, Sparkassen</td></tr>
+        <tr><td>Versicherungsunternehmen</td><td>Allianz, Munich Re</td></tr>
+      </table>
+      <p style="margin-top:0.5rem;font-size:0.85rem;"><strong>Strengere Regeln für PIE (EU-VO 537/2014):</strong> Max. Einnahmengrenze 15% (statt 30%) | Externe Rotation alle 10 Jahre | Verbot bestimmter Nichtprüfungsleistungen | Prüfungsausschuss Pflicht</p>
+    </div>
+    <div class="aufgabe">
+      <div class="aufgabe-label">✏️ Aufgabe 2.6</div>
+      <p>WP Berger prüft seit 12 Jahren eine börsennotierte AG. Er möchte das Mandat verlängern. Ist das zulässig?</p>
+    </div>
+    <details>
+      <summary>Lösung anzeigen</summary>
+      <div class="loesung-body">
+        <p><strong>Nein</strong> – nach EU-VO 537/2014 muss der Abschlussprüfer eines PIE (hier börsennotierte AG) nach <strong>maximal 10 Jahren</strong> rotieren (externe Rotation). Nach 12 Jahren ist die Frist bereits überschritten → kein weiteres Mandat möglich.</p>
+      </div>
+    </details>
+  </div>
+</div>
+
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     KAPITEL 3 – KONZERNRECHNUNGSLEGUNG
+     ══════════════════════════════════════════ -->
+<section id="kap3">
+<div class="kap-header">
+  <h2>Kapitel 3 · Konzernrechnungslegung</h2>
+  <div class="sub">§§ 290–315d HGB</div>
+  <ul>
+    <li>Mutter-Tochter-Verhältnis bestimmen, Stimmrechte berechnen</li>
+    <li>Konsolidierungskreis und Befreiungen kennen</li>
+    <li>Kapitalkonsolidierung (Neubewertungsmethode) durchführen</li>
+    <li>Schuldenkonsolidierung und Zwischenergebniseliminierung anwenden</li>
+    <li>Equity-Methode und Quotenkonsolidierung erklären</li>
+  </ul>
+</div>
+
+<!-- 3.1 -->
+<div class="thema">
+  <div class="thema-title"><span class="num">1</span> Mutter-Tochter-Verhältnis &amp; Beherrschung §290</div>
+  <div class="thema-body">
+    <div class="theorie">
+      <h4>Theorie – 4 Tatbestände §290 Abs. 2</h4>
+      <table>
+        <tr><th>Nr.</th><th>Tatbestand</th><th>Beispiel</th></tr>
+        <tr><td>1</td><td><strong>Stimmrechtsmehrheit</strong> (&gt;50%)</td><td>MU hält 60% der stimmberechtigten Anteile</td></tr>
+        <tr><td>2</td><td><strong>Bestellungs-/Abberufungsrecht</strong> (Mehrheit Vorstand/AR)</td><td>MU kann Mehrheit des Aufsichtsrats bestellen</td></tr>
+        <tr><td>3</td><td><strong>Beherrschungsvertrag</strong> oder Satzungsbestimmung</td><td>TU unterstellt Leitung dem MU</td></tr>
+        <tr><td>4</td><td><strong>Wirtschaftliche Beherrschung</strong> (Zweckgesellschaft)</td><td>MU trägt Mehrheit der Risiken &amp; Chancen</td></tr>
+      </table>
+      <div class="formel">Stimmrechtsanteil = Stimmrechte MU / (Gesamtstimmrechte − eigene Anteile des TU)</div>
+    </div>
+    <div class="aufgabe">
+      <div class="aufgabe-label">✏️ Aufgabe 3.1 – Stimmrechtsberechnung (Vorlesungsbeispiel)</div>
+      <p>A-AG erwirbt <strong>30%</strong> der Anteile (55 Mio. Aktien gesamt) an B-AG.<br>
+      Zusammensetzung: 30 Mio. Stammaktien (mit Stimmrecht) + 25 Mio. Vorzugsaktien (ohne Stimmrecht).<br>
+      A-AG erwirbt ausschließlich Stammaktien. Ist B-AG Tochterunternehmen?</p>
+    </div>
+    <details>
+      <summary>Lösung anzeigen</summary>
+      <div class="loesung-body">
+        <div class="rw">
+Erwerb: 30% × 55 Mio. = <strong>16,5 Mio. Anteile</strong>
+→ alle Stammaktien (stimmrechtsberechtigt)
+
+Gesamtstimmrechte = nur Stamm = 30 Mio.
+Stimmrechtsanteil = 16,5 / 30
+<hr><span class="erg">= 55% &gt; 50% → B-AG ist Tochterunternehmen!</span>
+        </div>
+        <p><strong>Lektion:</strong> Kapitalanteil (30%) ≠ Stimmrechtsanteil (55%). Maßgeblich sind nur stimmberechtigte Anteile!</p>
+      </div>
+    </details>
+  </div>
+</div>
+
+<!-- 3.2 -->
+<div class="thema">
+  <div class="thema-title"><span class="num">2</span> Stimmrechte – Eigene Anteile &amp; Hinzurechnungen §290 Abs. 3–4</div>
+  <div class="thema-body">
+    <div class="theorie">
+      <h4>Theorie</h4>
+      <p>Von den Gesamtstimmrechten sind <strong>eigene Anteile des TU</strong> abzuziehen (§290 Abs. 4 S. 2) – TU kann selbst nicht abstimmen.</p>
+      <p style="margin-top:0.4rem;"><strong>Hinzurechnungen zum MU (§290 Abs. 3):</strong> + Stimmrechte von TU des MU | + Stimmrechte Dritter für Rechnung von MU/TU</p>
+    </div>
+    <div class="aufgabe">
+      <div class="aufgabe-label">✏️ Aufgabe 3.2 – Eigene Aktien (Vorlesungsbeispiel)</div>
+      <p>M-AG erwirbt <strong>48%</strong> der Anteile an T-AG (Stammkapital 50 Mio.). T-AG hält <strong>8% eigene Anteile</strong>. Ist T-AG Tochterunternehmen der M-AG?</p>
+    </div>
+    <details>
+      <summary>Lösung anzeigen</summary>
+      <div class="loesung-body">
+        <div class="rw">
+Anteile M-AG: 48% × 50 Mio. = <strong>24 Mio.</strong>
+Eigene Anteile T-AG: 8% × 50 Mio. = 4 Mio.
+
+Maßgebliche Gesamtstimmrechte: 50 − 4 = <strong>46 Mio.</strong>
+Stimmrechtsanteil M-AG: 24 / 46
+<hr><span class="erg">= 52,17% &gt; 50% → T-AG ist Tochterunternehmen!</span>
+        </div>
+        <p>Obwohl M-AG nur 48% der Kapitalanteile hält, hat sie über 50% der Stimmrechte – weil die eigenen Anteile der T-AG herausgerechnet werden.</p>
+      </div>
+    </details>
+  </div>
+</div>
+
+<!-- 3.3 -->
+<div class="thema">
+  <div class="thema-title"><span class="num">3</span> Größenabhängige Befreiung §293 HGB</div>
+  <div class="thema-body">
+    <div class="theorie">
+      <h4>Theorie</h4>
+      <p>Befreiung möglich, wenn <strong>mind. 2 von 3 Kriterien an zwei aufeinanderfolgenden Stichtagen</strong> unterschritten werden:</p>
+      <table>
+        <tr><th></th><th>Bilanzsumme</th><th>Umsatz</th><th>Mitarbeiter</th></tr>
+        <tr><td><strong>Brutto</strong></td><td>≤ 30 Mio. €</td><td>≤ 60 Mio. €</td><td>≤ 250</td></tr>
+        <tr><td><strong>Netto</strong></td><td>≤ 25 Mio. €</td><td>≤ 50 Mio. €</td><td>≤ 250</td></tr>
+      </table>
+      <p style="font-size:0.85rem;margin-top:0.4rem;">Keine Befreiung für: börsennotierte Unternehmen (§293 Abs. 5) | Banken | Versicherungen</p>
+    </div>
+    <div class="aufgabe">
+      <div class="aufgabe-label">✏️ Aufgabe 3.3</div>
+      <p>Eine GmbH entstand in X1 durch Konzernbildung. Größenkriterien: X1 = überschritten, X2 = unterschritten, X3 = unterschritten. Wann greift erstmals die Befreiung?</p>
+    </div>
+    <details>
+      <summary>Lösung anzeigen</summary>
+      <div class="loesung-body">
+        <p><strong>Erstmals zum 31.12.X3</strong> (für Geschäftsjahr X3).</p>
+        <p>Begründung: Es müssen <em>zwei aufeinanderfolgende</em> Stichtage unter der Grenze liegen (X2 + X3). Erst dann greift die Befreiung. Für X2 liegt erst ein Stichtag vor → noch keine Befreiung.</p>
+      </div>
+    </details>
+  </div>
+</div>
+
+<!-- 3.4 -->
+<div class="thema">
+  <div class="thema-title"><span class="num">4</span> Einheitsprinzip – HB I vs. HB II</div>
+  <div class="thema-body">
+    <div class="theorie">
+      <h4>Theorie</h4>
+      <p><strong>Einheitsprinzip (§297 Abs. 3):</strong> Der Konzern wird so dargestellt, als wäre er eine einzige rechtliche Einheit.</p>
+      <div class="vgl">
+        <div class="vgl-box">
+          <h5>HB I (Handelsbilanz I)</h5>
+          <ul>
+            <li>Einzelabschluss nach Landesrecht</li>
+            <li>In Landeswährung</li>
+            <li>Zweck: Steuer, Ausschüttung, Gläubiger</li>
+          </ul>
+        </div>
+        <div class="vgl-box">
+          <h5>HB II (Handelsbilanz II)</h5>
+          <ul>
+            <li>Angepasst an konzerneinheitliche Methoden</li>
+            <li>In Konzernwährung (€)</li>
+            <li>Zweck: Einbeziehung in den Konzernabschluss</li>
+          </ul>
+        </div>
+      </div>
+      <p style="margin-top:0.5rem;"><strong>Ablauf:</strong> HB I → <em>Anpassung</em> → HB II → <em>Addition</em> → Summenbilanz → <em>Konsolidierung</em> → Konzernabschluss</p>
+      <p style="font-size:0.85rem;margin-top:0.3rem;"><strong>Anpassungen für HB II:</strong> Einheitliche Bilanzierung (§300) | Einheitliche Bewertung (§308) | Einheitliche Periode (§299) | Einheitliche Währung (§308a)</p>
+    </div>
+    <div class="aufgabe">
+      <div class="aufgabe-label">✏️ Aufgabe 3.4</div>
+      <p>Eine deutsche MU hat eine US-Tochter (USD-Bilanz). Welche Umrechnungsmethode gilt gem. HGB für die HB II?</p>
+    </div>
+    <details>
+      <summary>Lösung anzeigen</summary>
+      <div class="loesung-body">
+        <p><strong>Modifizierte Stichtagskursmethode (§308a HGB):</strong></p>
+        <ul>
+          <li>Aktiva &amp; Passiva (außer EK): Kassamittelkurs am Bilanzstichtag</li>
+          <li>Eigenkapital: historischer Kurs</li>
+          <li>GuV-Posten: Durchschnittskurs</li>
+          <li>Umrechnungsdifferenz: ergebnisneutral im Konzerneigenkapital</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</div>
+
+<!-- 3.5 -->
+<div class="thema">
+  <div class="thema-title"><span class="num">5</span> Kapitalkonsolidierung – Neubewertungsmethode §301 (100%)</div>
+  <div class="thema-body">
+    <div class="theorie">
+      <h4>Theorie – 4 Schritte</h4>
+      <ol>
+        <li>EK des TU zu <strong>Zeitwerten</strong> ermitteln (Buchwert-EK ± stille Reserven/Lasten)</li>
+        <li><strong>Unterschiedsbetrag:</strong> Beteiligungsbuchwert − anteiliges EK zu Zeitwerten</li>
+        <li>Positiver Unterschied → <strong>Goodwill</strong> (aktivieren, planmäßig abschreiben)</li>
+        <li>Negativer Unterschied → <strong>passiver Unterschiedsbetrag</strong> (gesondert prüfen)</li>
+      </ol>
+    </div>
+    <div class="aufgabe">
+      <div class="aufgabe-label">✏️ Aufgabe 3.5 – Kapitalkonsolidierung 100% (Vorlesungsbeispiel 1)</div>
+      <p>A erwirbt zum 31.12.X1 <strong>100%</strong> der T-Anteile. Kaufpreis: <strong>1.400 T€</strong>. EK laut JA: <strong>600 T€</strong>.<br>
+      Kaufpreisallokation: Know-How (bisher nicht aktiviert) +220 | Kundenstamm +150 | Stille Reserve Grundstück +200 | Bürgschaft (nicht passiviert) −70<br><br>
+      Berechne EK zu Zeitwerten, Goodwill und zeige die Konsolidierungsbuchung.</p>
+    </div>
+    <details>
+      <summary>Lösung anzeigen</summary>
+      <div class="loesung-body">
+        <div class="rw">
+<strong>Schritt 1: EK zu Zeitwerten</strong>
+Buchwert-EK:           600
++ Know-How:           +220
++ Kundenstamm:        +150
++ Stille Reserve Grd: +200
+− Bürgschaft:          −70
+<hr><span class="erg">EK zu Zeitwerten = 1.100 T€</span>
+
+<strong>Schritt 2: Goodwill</strong>
+Beteiligungsbuchwert:  1.400
+− ant. EK (100%):     −1.100
+<hr><span class="erg">Goodwill = 300 T€</span>
+
+<strong>Konsolidierungsbuchung:</strong>
+EK (HB II der T)          1.100
+Geschäfts-/Firmenwert       300
+  an Finanzanlagevermögen       1.400
+        </div>
+      </div>
+    </details>
+  </div>
+</div>
+
+<!-- 3.6 -->
+<div class="thema">
+  <div class="thema-title"><span class="num">6</span> Kapitalkonsolidierung – mit Minderheiten (80%)</div>
+  <div class="thema-body">
+    <div class="theorie">
+      <h4>Theorie</h4>
+      <p>Bei Beteiligung &lt;100% gibt es <strong>nicht beherrschende Anteile (NBA)</strong> (§307 HGB). Diese werden separat im Konzerneigenkapital ausgewiesen.</p>
+      <div class="formel">NBA = (1 − Beteiligungsquote) × EK zu Zeitwerten
+Goodwill = Beteiligungsbuchwert − (Beteiligungsquote × EK zu Zeitwerten)</div>
+    </div>
+    <div class="aufgabe">
+      <div class="aufgabe-label">✏️ Aufgabe 3.6 – Minderheiten</div>
+      <p>Wie ändert sich Aufgabe 3.5, wenn A nur <strong>80%</strong> der Anteile zu <strong>1.120 T€</strong> erwirbt? (EK zu Zeitwerten bleibt 1.100 T€)</p>
+    </div>
+    <details>
+      <summary>Lösung anzeigen</summary>
+      <div class="loesung-body">
+        <div class="rw">
+Anteiliges EK (80%): 0,80 × 1.100 = 880 T€
+Goodwill: 1.120 − 880
+<hr><span class="erg">= 240 T€</span>
+
+NBA (20%): 0,20 × 1.100
+<hr><span class="erg">= 220 T€</span>
+
+<strong>Konsolidierungsbuchung:</strong>
+EK                         1.100
+Goodwill                     240
+  an Finanzanlagevermögen       1.120
+  an Nicht beh. Anteile           220
+        </div>
+      </div>
+    </details>
+  </div>
+</div>
+
+<!-- 3.7 -->
+<div class="thema">
+  <div class="thema-title"><span class="num">7</span> Schuldenkonsolidierung §303</div>
+  <div class="thema-body">
+    <div class="theorie">
+      <h4>Theorie</h4>
+      <p>Konzerninterne Forderungen und Verbindlichkeiten werden gegeneinander eliminiert (aus Konzernsicht eine Einheit → keine internen Schulden).</p>
+      <div class="vgl">
+        <div class="vgl-box">
+          <h5>Unechte Differenzen</h5>
+          <p>Zeitliche Buchungsunterschiede (z.B. Zahlung unterwegs). Bereinigung: Buchungen angleichen.</p>
+        </div>
+        <div class="vgl-box">
+          <h5>Echte Differenzen</h5>
+          <p>Konzerninterne Rückstellungen, Forderungsabschreibungen. Ergebniswirksame Bereinigung nötig.</p>
+        </div>
+      </div>
+    </div>
+    <div class="aufgabe">
+      <div class="aufgabe-label">✏️ Aufgabe 3.7</div>
+      <p>M überweist 80 T€ kurz vor dem Bilanzstichtag an T. T bucht als Verbindlichkeit ggü. M. M hat die Bankbelastung noch nicht gebucht. Was liegt vor?</p>
+    </div>
+    <details>
+      <summary>Lösung anzeigen</summary>
+      <div class="loesung-body">
+        <p><strong>Unechte Aufrechnungsdifferenz</strong> durch zeitlichen Buchungsunterschied.</p>
+        <p>Bereinigung: M bucht die Bankbelastung nach (Forderung →Zahlung), dann stimmen Forderung M und Verbindlichkeit T überein → Eliminierung möglich.</p>
+      </div>
+    </details>
+  </div>
+</div>
+
+<!-- 3.8 -->
+<div class="thema">
+  <div class="thema-title"><span class="num">8</span> Zwischenergebniseliminierung §304</div>
+  <div class="thema-body">
+    <div class="theorie">
+      <h4>Theorie</h4>
+      <p>Gewinne/Verluste aus konzerninternen Lieferungen, die noch in der Bilanz stecken, müssen eliminiert werden. Aus Konzernsicht liegt keine Realisierung vor.</p>
+      <p><strong>Voraussetzungen §304 Abs. 1:</strong></p>
+      <ul style="font-size:0.88rem;">
+        <li>Vermögensgegenstand liegt vor</li>
+        <li>Noch zum Bilanzstichtag vorhanden</li>
+        <li>Aus konzerninterner Lieferung stammend</li>
+      </ul>
+    </div>
+    <div class="aufgabe">
+      <div class="aufgabe-label">✏️ Aufgabe 3.8 – Grundstück (Vorlesungsbeispiel)</div>
+      <p>T kauft im März X1 ein Grundstück von M für 800 T€ (= Zeitwert). M hatte es für 300 T€ erworben. Das Grundstück ist am 31.12.X1 noch bei T. Welcher Zwischengewinn liegt vor, was passiert im Konzernabschluss?</p>
+    </div>
+    <details>
+      <summary>Lösung anzeigen</summary>
+      <div class="loesung-body">
+        <div class="rw">
+Wert bei T (Einzelbilanz): 800 T€
+Konzernwert (AK von M):    300 T€
+<hr><span class="erg">Zwischengewinn = 500 T€</span>
+        </div>
+        <p><strong>Konsolidierungsbuchung:</strong><br>
+        Sachanlagen (Grundstück) −500 T€<br>
+        Jahresüberschuss −500 T€</p>
+        <p>Grundstück wird im KA nur mit 300 T€ ausgewiesen – aus Konzernsicht keine Realisierung (M und T sind eine Einheit).</p>
+      </div>
+    </details>
+  </div>
+</div>
+
+<!-- 3.9 -->
+<div class="thema">
+  <div class="thema-title"><span class="num">9</span> Konsolidierungsmethoden – Vollkonsolidierung, Quoten, Equity</div>
+  <div class="thema-body">
+    <div class="theorie">
+      <h4>Theorie</h4>
+      <table>
+        <tr><th>Unternehmensverbindung</th><th>Einfluss</th><th>Methode</th></tr>
+        <tr><td>Tochterunternehmen</td><td>Beherrschung</td><td><strong>Vollkonsolidierung §301</strong></td></tr>
+        <tr><td>Gemeinschaftsunternehmen</td><td>Gemeinsame Leitung</td><td><strong>Quotenkonsolidierung §310</strong> (oder Equity)</td></tr>
+        <tr><td>Assoziierte Unternehmen</td><td>Maßgebl. Einfluss (20–50%)</td><td><strong>Equity-Methode §§311–312</strong></td></tr>
+        <tr><td>Einfache Beteiligung</td><td>Kein wes. Einfluss</td><td>Finanzanlage §253</td></tr>
+      </table>
+    </div>
+    <div class="aufgabe">
+      <div class="aufgabe-label">✏️ Aufgabe 3.9</div>
+      <p>A-AG und B-AG leiten gemeinsam (50:50) die C-GmbH. Kein Gesellschafter kann allein Beschlüsse fassen. Welche Methode gilt für C-GmbH im Konzernabschluss der A-AG?</p>
+    </div>
+    <details>
+      <summary>Lösung anzeigen</summary>
+      <div class="loesung-body">
+        <p>C-GmbH = <strong>Gemeinschaftsunternehmen</strong> (gemeinsame Führung, §310 HGB).<br>
+        → Wahlrecht: <strong>Quotenkonsolidierung</strong> (50% der Posten einbeziehen) oder alternativ Equity-Methode.<br>
+        Bei Quotenkonsolidierung: keine nicht beherrschenden Anteile.</p>
+      </div>
+    </details>
+  </div>
+</div>
+
+<!-- 3.10 -->
+<div class="thema">
+  <div class="thema-title"><span class="num">10</span> Equity-Methode §§311–312</div>
+  <div class="thema-body">
+    <div class="theorie">
+      <h4>Theorie</h4>
+      <p>Bei der Equity-Methode werden keine Vermögenswerte/Schulden übernommen. Der Beteiligungsbuchwert wird fortgeschrieben:</p>
+      <div class="formel">Neuer Buchwert =
+  Anschaffungskosten
+± anteilige Jahresüberschüsse/−fehlbeträge
+− vereinnahmte Gewinnausschüttungen
+−/+ Abschreibungen stille Reserven
+−/+ Goodwill-Abschreibung</div>
+    </div>
+    <div class="aufgabe">
+      <div class="aufgabe-label">✏️ Aufgabe 3.10 – Equity-Fortschreibung</div>
+      <p>X hält 30% an Y (assoziiert). AK: 400 T€. Y erzielt JÜ 100 T€ und schüttet 60 T€ aus. Kein Goodwill, keine stillen Reserven. Wie ändert sich der Beteiligungsbuchwert?</p>
+    </div>
+    <details>
+      <summary>Lösung anzeigen</summary>
+      <div class="loesung-body">
+        <div class="rw">
+Anschaffungskosten:           400
++ ant. JÜ: 30% × 100 =       +30
+− Ausschüttung: 30% × 60 =   −18
+<hr><span class="erg">Neuer Buchwert = 412 T€</span>
+        </div>
+        <p>Die Beteiligung wird mit 412 T€ in der Bilanz geführt. Der anteilige JÜ (30 T€) erhöht den Konzerngewinn.</p>
+      </div>
+    </details>
+  </div>
+</div>
+
+<!-- 3.11 -->
+<div class="thema">
+  <div class="thema-title"><span class="num">11</span> Aufwands- &amp; Ertragskonsolidierung §305</div>
+  <div class="thema-body">
+    <div class="theorie">
+      <h4>Theorie</h4>
+      <p>Konzerninterne Umsätze (MU liefert an TU) führen bei MU zu Erträgen, bei TU zu Aufwendungen. Im Konzern heben sich diese auf → müssen eliminiert werden.</p>
+      <div class="formel">Eliminierung: Erträge MU = Aufwendungen TU
+→ Beide Positionen werden in der Konzern-GuV gestrichen</div>
+      <p><strong>Besonderheit:</strong> Wenn der Preis nicht dem Marktpreis entspricht, entsteht eine Differenz, die ergebniswirksam zu behandeln ist.</p>
+    </div>
+    <div class="aufgabe">
+      <div class="aufgabe-label">✏️ Aufgabe 3.11</div>
+      <p>M verkauft Waren an T für 500 T€ (Einstandspreis 300 T€). T hat die Waren zum Jahresende an externe Kunden verkauft. Muss eine Aufwands-/Ertragskonsolidierung vorgenommen werden?</p>
+    </div>
+    <details>
+      <summary>Lösung anzeigen</summary>
+      <div class="loesung-body">
+        <p><strong>Ja</strong> – die Umsätze M (500 T€) und der entsprechende Wareneinsatz T müssen eliminiert werden.</p>
+        <p>Da T die Waren bereits an externe Kunden weiterverkauft hat, ist <strong>kein Zwischenergebnis</strong> zu eliminieren (keine stillen Reserven mehr im Lager). Aber die konzerninternen Umsätze/Aufwendungen werden in der Konzern-GuV herausgerechnet, damit der Außenumsatz korrekt dargestellt wird.</p>
+      </div>
+    </details>
+  </div>
+</div>
+
+<!-- 3.12 -->
+<div class="thema">
+  <div class="thema-title"><span class="num">12</span> Latente Steuern bei Konsolidierungsvorgängen</div>
+  <div class="thema-body">
+    <div class="theorie">
+      <h4>Theorie</h4>
+      <p>Konsolidierungsbuchungen erzeugen Unterschiede zwischen Konzernbilanz und Steuerbilanz → temporäre Differenzen → latente Steuern.</p>
+      <table>
+        <tr><th>Konsolidierungsvorgang</th><th>Konzern &lt; Steuer?</th><th>Latente Steuer</th></tr>
+        <tr><td>Aufdeckung stiller Reserven (höherer Ansatz)</td><td>Konzern &gt; Steuer</td><td>Passiv (Schuld)</td></tr>
+        <tr><td>Zwischenergebniseliminierung (niedrigerer Ansatz)</td><td>Konzern &lt; Steuer</td><td>Aktiv (Forderung)</td></tr>
+        <tr><td>Goodwill-Abschreibung (nur Konzern)</td><td>Konzern &lt; Steuer</td><td>Aktiv (ggf.)</td></tr>
+      </table>
+    </div>
+    <div class="aufgabe">
+      <div class="aufgabe-label">✏️ Aufgabe 3.12</div>
+      <p>Bei der Kapitalkonsolidierung wird eine stille Reserve von 200 T€ auf ein Grundstück aufgedeckt (Buchwert 300 T€, Zeitwert 500 T€). Der Konzernsteuersatz beträgt 30%. Welche latente Steuer entsteht?</p>
+    </div>
+    <details>
+      <summary>Lösung anzeigen</summary>
+      <div class="loesung-body">
+        <p>Das Grundstück wird im Konzern mit 500 T€ angesetzt, steuerlich weiterhin mit 300 T€.<br>
+        Temporäre Differenz: 200 T€ (Konzern &gt; Steuerbilanz)</p>
+        <div class="rw">
+Passive latente Steuern = 200 × 30%
+<hr><span class="erg">= 60 T€</span>
+        </div>
+        <p>Buchung: Passive latente Steuern 60 T€ werden im Konzernabschluss als Schuld ausgewiesen (reduzieren die aufgedeckten stillen Reserven im Eigenkapital).</p>
+      </div>
+    </details>
+  </div>
+</div>
+
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     KAPITEL 4 – INTERNATIONALE RECHNUNGSLEGUNG (IFRS)
+     ══════════════════════════════════════════ -->
+<section id="kap4">
+<div class="kap-header">
+  <h2>Kapitel 4 · Internationale Rechnungslegung (IFRS)</h2>
+  <div class="sub">EU-VO 1606/2002 · §315e HGB · IASB · Rahmenkonzept</div>
+  <ul>
+    <li>Pflicht/Wahlrecht zur IFRS-Anwendung bestimmen</li>
+    <li>Institutionen (IASB, IFRIC) und Regelsystem erklären</li>
+    <li>Qualitative Anforderungen nennen und anwenden</li>
+    <li>Definitionen von Assets, Liabilities und Eigenkapital nach IFRS</li>
+  </ul>
+</div>
+
+<!-- 4.1 -->
+<div class="thema">
+  <div class="thema-title"><span class="num">1</span> §315e HGB – Pflicht und Wahlrecht zur IFRS-Anwendung</div>
+  <div class="thema-body">
+    <div class="theorie">
+      <h4>Theorie</h4>
+      <table>
+        <tr><th>Abschluss</th><th>Kapitalmarktorientiert</th><th>Nicht kapitalmarktorientiert</th></tr>
+        <tr><td>Jahresabschluss</td><td>HGB Pflicht; IFRS nur als Offenlegungsersatz</td><td>HGB Pflicht; IFRS nur Offenlegungsersatz</td></tr>
+        <tr><td>Konzernabschluss</td><td><strong>IFRS PFLICHT</strong> §315e Abs. 1+2</td><td><strong>IFRS WAHLRECHT</strong> §315e Abs. 3</td></tr>
+      </table>
+      <p style="font-size:0.85rem;margin-top:0.4rem;">Kapitalmarktorientiert = Wertpapiere an organisiertem Markt zugelassen (§264d HGB).<br>
+      Hintergrund: EU-VO 1606/2002 → Pflicht seit 2005 für börsennotierte Konzerne.</p>
+    </div>
+    <div class="aufgabe">
+      <div class="aufgabe-label">✏️ Aufgabe 4.1</div>
+      <p>XY-AG ist börsennotiert (DAX). Muss der Konzernabschluss nach IFRS erstellt werden? Und der Jahresabschluss?</p>
+    </div>
+    <details>
+      <summary>Lösung anzeigen</summary>
+      <div class="loesung-body">
+        <p><strong>Konzernabschluss: IFRS PFLICHT</strong> (§315e Abs. 1+2 HGB i.V.m. EU-VO 1606/2002).</p>
+        <p><strong>Jahresabschluss: HGB PFLICHT</strong> – der IFRS-Einzelabschluss ist nur zur Offenlegung möglich, nicht für Steuer und Ausschüttung. Die XY-AG muss weiterhin einen HGB-Jahresabschluss aufstellen.</p>
+      </div>
+    </details>
+  </div>
+</div>
+
+<!-- 4.2 -->
+<div class="thema">
+  <div class="thema-title"><span class="num">2</span> IASB-Institutionen &amp; Gremien</div>
+  <div class="thema-body">
+    <div class="theorie">
+      <h4>Theorie</h4>
+      <table>
+        <tr><th>Organ</th><th>Aufgabe</th></tr>
+        <tr><td><strong>IFRS Foundation</strong></td><td>Aufsicht, Finanzierung, Ernennung der IASB-Mitglieder</td></tr>
+        <tr><td><strong>IASB</strong> (London)</td><td>Entwickelt und verabschiedet IAS/IFRS-Standards; privat, unabhängig</td></tr>
+        <tr><td><strong>IFRS IC (IFRIC)</strong></td><td>Interpretiert IFRS-Standards, klärt Zweifelsfragen</td></tr>
+        <tr><td><strong>IFRS Advisory Council</strong></td><td>Berät IASB bei Arbeitsprogramm und Prioritäten</td></tr>
+        <tr><td><strong>EFRAG</strong> (EU)</td><td>Prüft Übernahme für Europa (Endorsement-Prozess)</td></tr>
+      </table>
+    </div>
+    <div class="aufgabe">
+      <div class="aufgabe-label">✏️ Aufgabe 4.2 – Lückentext</div>
+      <p>Der ________ ist ein privater, unabhängiger Standardsetter mit Sitz in London. Interpretationen werden vom ________ erarbeitet. Für EU-Unternehmen müssen Standards den ________-Prozess durchlaufen.</p>
+    </div>
+    <details>
+      <summary>Lösung anzeigen</summary>
+      <div class="loesung-body">
+        <p>Der <strong>IASB</strong> ist ein privater, unabhängiger Standardsetter mit Sitz in London. Interpretationen werden vom <strong>IFRS Interpretations Committee (IFRIC)</strong> erarbeitet. Für EU-Unternehmen müssen Standards den <strong>Endorsement</strong>-Prozess durchlaufen.</p>
+      </div>
+    </details>
+  </div>
+</div>
+
+<!-- 4.3 -->
+<div class="thema">
+  <div class="thema-title"><span class="num">3</span> Regelsystem der IFRS</div>
+  <div class="thema-body">
+    <div class="theorie">
+      <h4>Theorie</h4>
+      <table>
+        <tr><th>Ebene</th><th>Inhalt</th><th>Verbindlich?</th></tr>
+        <tr><td>Preface</td><td>Zielsetzung des IASB, Due Process</td><td>Nur in Ausnahmefällen</td></tr>
+        <tr><td><strong>Framework</strong> (Rahmenkonzept)</td><td>Konzeptionelle Grundlagen: Ziele, Definitionen, Ansatz, Bewertung</td><td>Nur subsidiär</td></tr>
+        <tr><td><strong>Standards (IAS/IFRS)</strong></td><td>Konkrete Rechnungslegungsregeln</td><td>✅ Ja – verbindlich</td></tr>
+        <tr><td><strong>Interpretationen (SIC/IFRIC)</strong></td><td>Klärung von Zweifelsfragen</td><td>✅ Ja – verbindlich</td></tr>
+      </table>
+    </div>
+    <div class="aufgabe">
+      <div class="aufgabe-label">✏️ Aufgabe 4.3</div>
+      <p>Ein Sachverhalt ist in keinem IAS/IFRS oder IFRIC-Interpretation geregelt. Auf welche Quelle kann sich das Unternehmen stützen?</p>
+    </div>
+    <details>
+      <summary>Lösung anzeigen</summary>
+      <div class="loesung-body">
+        <p>→ Das <strong>Rahmenkonzept (Framework)</strong> des IASB (subsidiär).</p>
+        <p>Wenn kein Standard oder Interpretation greift, darf das Rahmenkonzept herangezogen werden (Asset-Definition, Ansatzkriterien). Außerdem: ähnliche Standards analog anwenden (IAS 8.10–12).</p>
+      </div>
+    </details>
+  </div>
+</div>
+
+<!-- 4.4 -->
+<div class="thema">
+  <div class="thema-title"><span class="num">4</span> Qualitative Anforderungen – Rahmenkonzept</div>
+  <div class="thema-body">
+    <div class="theorie">
+      <h4>Theorie</h4>
+      <table>
+        <tr><th>Ebene</th><th>Anforderungen</th></tr>
+        <tr><td><strong>Primär</strong></td><td>Relevanz &amp; Getreue Darstellung (= Vollständigkeit + Neutralität + Fehlerfreiheit)</td></tr>
+        <tr><td><strong>Sekundär</strong></td><td>Vergleichbarkeit · Verifizierbarkeit · Zeitnähe · Verständlichkeit</td></tr>
+        <tr><td>Nebenbedingung</td><td>Kosten-Nutzen-Postulat</td></tr>
+        <tr><td>Basisannahmen</td><td>Going Concern · Periodenabgrenzung (Accrual Basis)</td></tr>
+      </table>
+      <p style="margin-top:0.5rem;font-size:0.85rem;"><strong>HGB vs. IFRS:</strong> HGB → Gläubigerschutz, Vorsicht, Maßgeblichkeit. IFRS → Investorenorientierung, Informationsfunktion, kein Steuereinfluss.</p>
+    </div>
+    <div class="merkhilfe"><b>Merke:</b> IFRS-Abschlüsse sollen entscheidungsrelevante Informationen für Investoren liefern – nicht primär Gläubiger schützen wie das HGB!</div>
+    <div class="aufgabe">
+      <div class="aufgabe-label">✏️ Aufgabe 4.4</div>
+      <p>Ein Unternehmen wechselt die Abschreibungsmethode (linear → degressiv) und weist das im Anhang aus. Welche qualitative Anforderung des IFRS-Rahmenkonzepts wird primär erfüllt?</p>
+    </div>
+    <details>
+      <summary>Lösung anzeigen</summary>
+      <div class="loesung-body">
+        <p><strong>Vergleichbarkeit</strong> (sekundäre qualitative Anforderung).</p>
+        <p>Stetigkeit der Methoden ist Voraussetzung für Vergleichbarkeit im Zeitablauf. Wird eine Methode geändert, muss das nach IAS 8 angegeben und rückwirkend angewendet werden → Abschlüsse bleiben vergleichbar.</p>
+      </div>
+    </details>
+  </div>
+</div>
+
+<!-- 4.5 -->
+<div class="thema">
+  <div class="thema-title"><span class="num">5</span> IFRS-Definitionen: Assets, Liabilities, Eigenkapital</div>
+  <div class="thema-body">
+    <div class="theorie">
+      <h4>Theorie</h4>
+      <table>
+        <tr><th>Begriff</th><th>IFRS-Definition</th><th>Ansatzvoraussetzung</th></tr>
+        <tr>
+          <td><strong>Asset</strong></td>
+          <td>Ressource in Verfügungsmacht des UN aus vergangenen Ereignissen mit erwartetem künftigen Nutzenzufluss</td>
+          <td>Wahrscheinlicher Zufluss + zuverlässig messbar</td>
+        </tr>
+        <tr>
+          <td><strong>Liability</strong></td>
+          <td>Gegenwärtige Verpflichtung aus vergangenen Ereignissen, deren Erfüllung Ressourcenabfluss bedeutet</td>
+          <td>Wahrscheinlicher Abfluss + zuverlässig messbar</td>
+        </tr>
+        <tr>
+          <td><strong>Eigenkapital</strong></td>
+          <td>Residualanspruch: Vermögen minus alle Schulden</td>
+          <td>Automatisch (EK = Assets − Liabilities)</td>
+        </tr>
+      </table>
+    </div>
+    <div class="aufgabe">
+      <div class="aufgabe-label">✏️ Aufgabe 4.5</div>
+      <p>Darf ein Unternehmen nach IFRS seine intern entwickelte Marke (z.B. eigene Produktmarke) aktivieren? Begründe mit der Asset-Definition.</p>
+    </div>
+    <details>
+      <summary>Lösung anzeigen</summary>
+      <div class="loesung-body">
+        <p><strong>Nein</strong> – IAS 38 verbietet die Aktivierung selbst geschaffener Marken explizit.</p>
+        <p>Die Asset-Definition wäre zwar erfüllt (Verfügungsmacht, zukünftiger Nutzen), aber das <em>Messbarkeits-Kriterium</em> scheitert: Die Herstellungskosten der Marke lassen sich nicht zuverlässig von allgemeinen Geschäftskosten trennen. → Analoges Verbot wie §248 Abs. 2 S. 2 HGB.</p>
+      </div>
+    </details>
+  </div>
+</div>
+
+<!-- 4.6 -->
+<div class="thema">
+  <div class="thema-title"><span class="num">6</span> HGB vs. IFRS – Systemvergleich</div>
+  <div class="thema-body">
+    <div class="theorie">
+      <h4>Theorie – Wesentliche Unterschiede</h4>
+      <table>
+        <tr><th>Merkmal</th><th>HGB</th><th>IFRS</th></tr>
+        <tr><td>Primäres Ziel</td><td>Gläubigerschutz, Ausschüttungsbemessung</td><td>Informationsvermittlung für Investoren</td></tr>
+        <tr><td>Leitprinzip</td><td>Vorsichtsprinzip (Imparitätsprinzip)</td><td>Relevanz + getreue Darstellung</td></tr>
+        <tr><td>Maßgeblichkeit</td><td>Enge Verbindung zur Steuerbilanz</td><td>Keine Maßgeblichkeit</td></tr>
+        <tr><td>Bewertung</td><td>Anschaffungskosten, Niederstwert</td><td>Auch Zeitwert (Fair Value) möglich</td></tr>
+        <tr><td>Selbst erstellte immater. VG</td><td>Wahlrecht (§248 Abs. 2)</td><td>Pflicht in Entwicklungsphase (IAS 38)</td></tr>
+        <tr><td>Goodwill-Abschreibung</td><td>Planmäßig (§253 Abs. 3)</td><td>Kein planmäßig, nur Impairment (IFRS 3)</td></tr>
+      </table>
+    </div>
+    <div class="aufgabe">
+      <div class="aufgabe-label">✏️ Aufgabe 4.6 – Kurzfrage</div>
+      <p>Ein Unternehmen hat einen Goodwill aus einer Akquisition. Nach HGB schreibt es ihn planmäßig über 10 Jahre ab. Wäre das nach IFRS zulässig?</p>
+    </div>
+    <details>
+      <summary>Lösung anzeigen</summary>
+      <div class="loesung-body">
+        <p><strong>Nein</strong> – nach IFRS 3 (in Verbindung mit IAS 36) ist eine <em>planmäßige</em> Abschreibung des Goodwill verboten.</p>
+        <p>Stattdessen: jährlicher <strong>Impairment Test</strong> (Werthaltigkeitsprüfung). Nur wenn der erzielbarer Betrag unter dem Buchwert liegt, wird außerplanmäßig abgeschrieben. Die HGB-Abschreibung wäre nach IFRS nicht zulässig.</p>
+      </div>
+    </details>
+  </div>
+</div>
+
+</section>
+
+</div><!-- /container -->
+
+<script>
+(function() {
+  var allDetails = document.querySelectorAll('details');
+  var total = allDetails.length;
+  var opened = new Set();
+
+  function update() {
+    var n = opened.size;
+    var pct = total > 0 ? Math.round(n / total * 100) : 0;
+    document.getElementById('pb-text').textContent = n + ' von ' + total + ' Lösungen geöffnet (' + pct + '%)';
+    document.getElementById('pb-fill').style.width = pct + '%';
+  }
+
+  allDetails.forEach(function(d, i) {
+    d.addEventListener('toggle', function() {
+      if (d.open) opened.add(i);
+      update();
+    });
+  });
+
+  update();
+
+  document.querySelectorAll('a[href^="#"]').forEach(function(a) {
+    a.addEventListener('click', function(e) {
+      e.preventDefault();
+      var t = document.querySelector(a.getAttribute('href'));
+      if (t) window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - 130, behavior: 'smooth' });
+    });
+  });
+})();
+</script>
+</body>
+</html>
